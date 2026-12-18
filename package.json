@@ -1,0 +1,16 @@
+{
+  "name": "campanha-solidaria-fabricio",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
