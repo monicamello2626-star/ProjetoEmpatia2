@@ -1,4 +1,5 @@
 (() => {
+ const API_BASE_URL='https://189-24-43-222.sslip.io';
  const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
  const donation=$('#donationOverlay'),upsell=$('#upsellOverlay'),custom=$('#customAmount');
  // Faixa contínua e animações de entrada: não fazem chamadas nem alteram o pagamento.
@@ -39,7 +40,7 @@
    if(!Number.isFinite(amount)||amount<1||amount>2000){alert('Escolha um valor entre R$ 1,00 e R$ 2.000,00.');return;}
    creating=true;const button=$('#goDonor');button.disabled=true;button.textContent='GERANDO PIX...';
    try{
-     const response=await fetch('/api/create-pix',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({amount})});
+     const response=await fetch(API_BASE_URL+'/api/create-pix',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({amount})});
      const result=await response.json();if(!response.ok)throw new Error(result.message||'Não foi possível gerar o Pix.');
      sessionStorage.setItem('pixCode',result.pixCode);sessionStorage.setItem('pixIdentifier',result.identifier);sessionStorage.setItem('pixAmount',String(amount));sessionStorage.setItem('pixQrDataUrl',result.qrCodeDataUrl);
      location.href='/pix.html';
